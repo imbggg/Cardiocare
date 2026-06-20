@@ -142,7 +142,19 @@ print("F1 Score (Best Random Forest):", f1_score(y_test, y_pred_best_rf))
 print("Confusion Matrix")
 print(confusion_matrix(y_test, y_pred_best_rf))
 
+import joblib
+import os
 
+os.makedirs("models", exist_ok=True)
+
+joblib.dump(best_rf, "models/model.pkl")
+joblib.dump(scaler, "models/scaler.pkl")
+joblib.dump(imputer, "models/imputer.pkl")
+joblib.dump(selector, "models/selector.pkl")
+joblib.dump(list(cols), "models/impute_cols.pkl")
+joblib.dump(list(feature_names), "models/feature_names.pkl")
+
+print("모델 및 전처리기 저장 완료")
 
 import mlflow
 import mlflow.sklearn
